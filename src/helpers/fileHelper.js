@@ -27,7 +27,7 @@ export const handleTorrentAddResponses = (responses) => {
   const pluralize = responses.length > 1 ? 'torrents' : 'torrent';
 
   if (!duplicateResponses.length) {
-    alerts.add(`Succesfully added ${responses.length} ${pluralize}`);
+    alerts.add(`已添加 ${responses.length} 个${pluralize}`);
   } else if (duplicateResponses.length === responses.length) {
     alerts.add(`All the uploaded ${pluralize} already exist`, 'negative');
   } else {
@@ -35,7 +35,7 @@ export const handleTorrentAddResponses = (responses) => {
       duplicateResponses.length > 1 ? 'torrents' : 'torrent';
     const successCount = responses.length - duplicateResponses.length;
     alerts.add(
-      `Succesfully added ${successCount} ${pluralize}, the other ${duplicateResponses.length} ${pluralizeDuplicates} already exist`,
+      `已添加 ${successCount} 个${pluralize}，另外 ${duplicateResponses.length} 个${pluralizeDuplicates}已存在`,
       'negative'
     );
   }

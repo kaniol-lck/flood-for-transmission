@@ -42,11 +42,11 @@
       tableHeaderConfig.set(newTableHeaderConfig);
       darkMode.set(newDarkMode);
       diskUsage.set(newDiskUsage);
-      alerts.add('Succesfully saved user interface settings');
+      alerts.add('界面设置已保存');
     } catch (e) {
       console.error(e);
       alerts.add(
-        'Failed saving user interface settings, please try again',
+        '界面设置保存失败，请重试',
         'negative'
       );
     }
@@ -58,7 +58,7 @@
 </script>
 
 <form on:submit|preventDefault={handleSubmit}>
-  <Header text="Color scheme" />
+  <Header text="配色方案" />
   <div class="list">
     <Select
       options={darkModeOptions}
@@ -72,16 +72,16 @@
   <div class="list">
     <Checkbox
       label="交换速度配色"
-      hint="This will switch the upload and download colors. Originally green for download and blue for upload."
+      hint="交换上传与下载的配色。默认为下载绿色、上传蓝色。"
       bind:checked={newSwitchSpeedColors}
     />
   </div>
 
-  <Header text="Format" />
+  <Header text="格式" />
   <div class="list">
     <Checkbox
       label="24 小时制"
-      hint="Will represent time with 24 hours if enabled and 12 hours if disabled"
+      hint="启用时以 24 小时制显示，关闭时以 12 小时制显示"
       bind:checked={newTimeConfig}
     />
   </div>
@@ -89,12 +89,12 @@
   <div class="list">
     <Checkbox
       label="表头溢出文字换行"
-      hint="Will wrap text in header columns when enabled"
+      hint="启用后表头文字自动换行"
       bind:checked={newTableHeaderConfig}
     />
   </div>
 
-  <Header text="Common paths" />
+  <Header text="常用路径" />
   <p class="hint">
     这些路径会出现在放大镜中供你选择。
   </p>
@@ -107,12 +107,12 @@
   <div class="list">
     <Checkbox
       label="显示磁盘占用"
-      hint="Shows disk usage in the sidepanel based on the common paths"
+      hint="根据常用路径在侧边栏显示磁盘占用"
       bind:checked={newDiskUsage}
     />
   </div>
 
-  <Header text="Torrent Columns" />
+  <Header text="种子列" />
   <div class="list">
     {#each Object.values(newColumns) as column (column.id)}
       <div

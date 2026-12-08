@@ -80,7 +80,7 @@
       .then(session.updateBlocklist)
       .then((newBlocklistSize) => {
         blocklistSize = newBlocklistSize;
-        alerts.add('Succesfully updated your blocklist');
+        alerts.add('黑名单已更新');
       })
       .catch(() => {
         alerts.add(
@@ -108,7 +108,7 @@
         'encryption': encryption,
       })
       .then(() => {
-        alerts.add('Succesfully saved peers settings');
+        alerts.add('Peer 设置已保存');
       })
       .catch(() => {
         alerts.add(
@@ -125,7 +125,7 @@
 <div class="wrapper" class:loading-initial={loadingInitial}>
   <Icon name="SpinnerIcon" />
   <form on:submit|preventDefault={handleSubmit}>
-    <Header text="Connections" />
+    <Header text="连接" />
     <Input
       bind:value={maxPeersPerTorrent}
       label="单种子 Peer 上限"
@@ -137,12 +137,12 @@
       type="number"
     />
 
-    <Header text="Options" />
+    <Header text="选项" />
     <Checkbox bind:checked={pexEnabled} label="使用 PEX 查找更多 Peer" />
     <Checkbox bind:checked={dhtEnabled} label="使用 DHT 查找更多 Peer" />
     <Checkbox bind:checked={lpdEnabled} label="使用 LPD 查找更多 Peer" />
 
-    <Header text="Privacy" />
+    <Header text="隐私" />
     <Select
       options={encryptionOptions}
       on:change={(event) => (encryption = event.detail)}
@@ -151,7 +151,7 @@
       label="加密"
     />
 
-    <Header text="Blocklist" />
+    <Header text="黑名单" />
     <Checkbox bind:checked={blocklistEnabled} label="启用黑名单" />
     <Input
       bind:value={blocklistUrl}

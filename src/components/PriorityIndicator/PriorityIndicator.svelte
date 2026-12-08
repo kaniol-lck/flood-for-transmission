@@ -21,7 +21,7 @@
         label = 'Low';
         break;
       case -2:
-        label = "Don't download";
+        label="不下载";
         break;
       default:
         label = 'Invalid';

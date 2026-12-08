@@ -17,7 +17,7 @@
   from the ground up to make it work with Transmission.
 </p>
 
-<Header text="Feedback" />
+<Header text="反馈" />
 <p>
   如果遇到具体问题或缺陷，请提交
   <a

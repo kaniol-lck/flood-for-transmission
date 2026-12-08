@@ -185,7 +185,7 @@
       <Checkbox
         bind:checked={honorsSessionLimits}
         label="遵循会话限制"
-        hint="Ignores the global session limit if disabled"
+        hint="关闭后将忽略全局会话限制"
       />
     </div>
 
@@ -193,7 +193,7 @@
       <Checkbox
         bind:checked={sequentialDownload}
         label="顺序下载"
-        hint="Download file pieces from start to end instead of at random"
+        hint="按顺序从头到尾下载分片，而非随机下载"
       />
     </div>
 

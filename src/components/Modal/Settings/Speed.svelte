@@ -88,7 +88,7 @@
         'alt-speed-time-end': timeToMinutes(altSpeedTimeEnd),
       })
       .then(() => {
-        alerts.add('Succesfully saved speed settings');
+        alerts.add('速度设置已保存');
       })
       .catch(() => {
         alerts.add(
@@ -105,14 +105,14 @@
 <div class="wrapper" class:loading-initial={loadingInitial}>
   <Icon name="SpinnerIcon" />
   <form on:submit|preventDefault={handleSubmit}>
-    <Header text="Speed Limits" />
+    <Header text="速度限制" />
     <Checkbox bind:checked={uploadLimitEnabled} label="上传（kB/s）" />
     <Input bind:value={uploadLimit} type="number" />
 
     <Checkbox bind:checked={downloadLimitEnabled} label="下载（kB/s）" />
     <Input bind:value={downloadLimit} type="number" />
 
-    <Header text="Alternative Speed Limits" />
+    <Header text="备用速度限制" />
     <Checkbox
       bind:checked={altLimitsEnabled}
       label="备用速度已启用"

@@ -324,10 +324,10 @@ function createTorrentsStore() {
 
       return copyToClipboard(magnetLinks.join(', '))
         .then(() => {
-          alerts.add('Magnet links copied');
+          alerts.add('磁力链接已复制');
         })
         .catch(() => {
-          alerts.add('Magnet links copy failed', 'negative');
+          alerts.add('磁力链接复制失败', 'negative');
         });
     },
     reannounce: (ids) => transmission.reannounceTorrents(ids),

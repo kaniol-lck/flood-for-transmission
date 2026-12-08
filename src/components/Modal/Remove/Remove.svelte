@@ -14,7 +14,7 @@
     loading = true;
     if (!$selectedTorrents.length) {
       loading = false;
-      alerts.add('Select at least one torrent to continue', 'negative');
+      alerts.add('请至少选择一个种子再继续', 'negative');
       return;
     }
     torrents
@@ -23,7 +23,7 @@
         torrents.set(
           $torrents.filter((t) => !$selectedTorrents.includes(t.id))
         );
-        alerts.add(`Succesfully removed ${$selectedTorrents.length} ${term}`);
+        alerts.add(`已删除 ${$selectedTorrents.length} 个${term}`);
         selectedTorrents.clear();
         modals.close();
       })

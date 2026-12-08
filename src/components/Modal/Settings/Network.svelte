@@ -58,7 +58,7 @@
         'utp-enabled': utpEnabled,
       })
       .then(() => {
-        alerts.add('Succesfully saved network settings');
+        alerts.add('网络设置已保存');
       })
       .catch(() => {
         alerts.add(
@@ -75,7 +75,7 @@
 <div class="wrapper" class:loading-initial={loadingInitial}>
   <Icon name="SpinnerIcon" />
   <form on:submit|preventDefault={handleSubmit}>
-    <Header text="Listening port" />
+    <Header text="监听端口" />
     <Input
       label="Peer 监听端口"
       bind:value={peerPort}
@@ -91,7 +91,7 @@
       bind:checked={portForwardingEnabled}
     />
 
-    <Header text="Options" />
+    <Header text="选项" />
     <Checkbox
       label="启用 uTP 进行 Peer 通信"
       bind:checked={utpEnabled}

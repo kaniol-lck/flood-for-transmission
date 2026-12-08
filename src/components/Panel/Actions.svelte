@@ -80,7 +80,7 @@
 
 <div class="actions">
   <Dropdown
-    header="Speed Limits"
+    header="速度限制"
     on:select={handleSelect}
     lists={speedLimitLists}
   >

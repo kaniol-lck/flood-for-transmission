@@ -33,18 +33,18 @@
     loadingSubmit = true;
     if (!$selectedTorrents.length) {
       loadingSubmit = false;
-      alerts.add('Select at least one torrent to continue', 'negative');
+      alerts.add('请至少选择一个种子再继续', 'negative');
       return;
     }
 
     torrents
       .setLocation($selectedTorrents, location, moveData)
       .then(() => {
-        alerts.add('Succesfully set location');
+        alerts.add('位置设置成功');
         modals.close();
       })
       .catch(() => {
-        alerts.add('Failed to set location', 'negative');
+        alerts.add('位置设置失败', 'negative');
         loadingSubmit = false;
       });
   };

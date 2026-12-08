@@ -122,7 +122,7 @@
         [SESSION_COLUMN_SCRIPT_DONE]: scriptDone,
       })
       .then(() => {
-        alerts.add('Succesfully saved torrent settings');
+        alerts.add('种子设置已保存');
       })
       .catch(() => {
         alerts.add(
@@ -139,11 +139,11 @@
 <div class="wrapper" class:loading-initial={loadingInitial}>
   <Icon name="SpinnerIcon" />
   <form on:submit|preventDefault={handleSubmit}>
-    <Header text="Downloading" />
+    <Header text="下载中" />
     <InputPath
       label="下载到"
       bind:value={downloadDir}
-      hint="This will be used as the default location for Transmission when adding a new torrent."
+      hint="添加新种子时作为 Transmission 的默认位置。"
     />
     <Checkbox label="添加后立即开始" bind:checked={startAddedTorrents} />
     <Checkbox
@@ -160,7 +160,7 @@
     />
     <InputPath
       bind:value={incompleteDir}
-      hint="Will default to the download directory when not enabled"
+      hint="未启用时默认使用下载目录"
     />
     <Checkbox
       label="完成后运行脚本："
@@ -168,7 +168,7 @@
     />
     <InputPath bind:value={scriptDone} />
 
-    <Header text="Seeding" />
+    <Header text="做种中" />
     <Checkbox label="分享率达标后停止做种：" bind:checked={seedRatioLimited} />
     <Input bind:value={seedRatioLimit} type="number" step="0.01" />
     <Checkbox
@@ -177,7 +177,7 @@
     />
     <Input bind:value={idleSeedingLimit} type="number" />
 
-    <Header text="Queue" />
+    <Header text="队列" />
     <Checkbox
       label="限制同时下载数："
       bind:checked={downloadQueueEnabled}
@@ -195,7 +195,7 @@
     <Input
       bind:value={queueStalledMinutes}
       type="number"
-      hint="Torrents that are inactive for this amount of minutes will not be considered as a concurrent download/seed."
+      hint="空闲超过该分钟数的种子不计入同时下载/做种数量。"
     />
 
     <div class="buttons">
