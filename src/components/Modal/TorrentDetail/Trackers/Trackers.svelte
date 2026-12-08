@@ -55,10 +55,10 @@
       <thead>
         <tr>
           <th class="main">
-            <span>Trackers</span>
+            <span>Tracker</span>
             <Badge>{trackers.length}</Badge>
           </th>
-          <th>TIER</th>
+          <th>层级</th>
         </tr>
       </thead>
       <tbody>
@@ -84,14 +84,14 @@
         class="new-tracker-input"
         name="tracker"
         type="url"
-        placeholder="Tracker announce URL"
+        placeholder="Tracker 汇报地址"
       />
-      <Button type="submit">Add tracker</Button>
+      <Button type="submit">添加 Tracker</Button>
     </form>
 
     <div slot="actions">
       <Button priority="tertiary" on:click={removeTrackers}>
-        Remove selected
+        删除所选
       </Button>
     </div>
   </ActionBarView>

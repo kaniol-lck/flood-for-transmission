@@ -16,9 +16,9 @@
   let selectedFiles = [];
   const prioOptions = [
     { label: "Don't download", value: -2 },
-    { label: 'Low', value: -1 },
-    { label: 'Normal', value: 0 },
-    { label: 'High', value: 1 },
+    { label: '低', value: -1 },
+    { label: '普通', value: 0 },
+    { label: '高', value: 1 },
   ];
 
   $: files = $torrentDetails[TRANSMISSION_COLUMN_FILES].toSorted((a, b) =>
@@ -52,14 +52,14 @@
       />
     {:else}
       <div class="empty">
-        No files to show right now. Metadata is probably missing.
+        暂无可显示的文件，可能缺少元数据。
       </div>
     {/if}
 
     <div slot="actions" class="select-container">
       <Select
         options={prioOptions}
-        placeholder="Set priority"
+        placeholder="设置优先级"
         on:change={handleSelectedFilePrioChange}
       />
     </div>

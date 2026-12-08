@@ -32,14 +32,14 @@
     <thead>
       <tr>
         <th class="main">
-          <span>Peers</span>
+          <span>Peer</span>
           <Badge>{peers.length}</Badge>
         </th>
-        <th>DL</th>
-        <th>UL</th>
+        <th>下载</th>
+        <th>上传</th>
         <th>%</th>
-        <th>CLIENT</th>
-        <th>ENC</th>
+        <th>客户端</th>
+        <th>加密</th>
       </tr>
     </thead>
     <tbody>
@@ -56,7 +56,7 @@
                 title="{$ipAddress[peer.address].country_name}"
               />
             {:else}
-              <img class="flag" src="images/flags/_unknown.png" alt="Unknown" />
+              <img class="flag" src="images/flags/_unknown.png" alt="未知" />
             {/if}
             <span class="address">{peer.address}</span>
           </td>

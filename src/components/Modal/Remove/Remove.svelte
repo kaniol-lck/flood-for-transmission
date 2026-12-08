@@ -33,16 +33,16 @@
   };
 </script>
 
-<h1>Remove torrents</h1>
+<h1>删除种子</h1>
 
 <div class="content">
   <form on:submit|preventDefault={handleRemove}>
     <p>Are you sure you want to remove {$selectedTorrents.length} {term}?</p>
-    <Checkbox label="Delete local data" bind:checked={deleteData} />
+    <Checkbox label="同时删除本地数据" bind:checked={deleteData} />
     <div class="button-group">
-      <Button priority="tertiary" on:click={modals.close}>Cancel</Button>
+      <Button priority="tertiary" on:click={modals.close}>取消</Button>
       <Button priority="primary" loading={loading} type="submit">
-        Remove torrents
+        删除种子
       </Button>
     </div>
   </form>

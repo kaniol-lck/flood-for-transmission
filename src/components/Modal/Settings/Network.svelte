@@ -77,32 +77,32 @@
   <form on:submit|preventDefault={handleSubmit}>
     <Header text="Listening port" />
     <Input
-      label="Peer listening port"
+      label="Peer 监听端口"
       bind:value={peerPort}
       type="number"
       hint="Port is {portOpen ? 'open' : 'closed'}"
     />
     <Checkbox
-      label="Randomize port on launch"
+      label="启动时随机化端口"
       bind:checked={randomizePeerPort}
     />
     <Checkbox
-      label="Use port forwarding from my router"
+      label="使用路由器的端口映射"
       bind:checked={portForwardingEnabled}
     />
 
     <Header text="Options" />
     <Checkbox
-      label="Enable uTP for peer communication"
+      label="启用 uTP 进行 Peer 通信"
       bind:checked={utpEnabled}
     />
 
     <div class="buttons">
       <Button type="button" priority="tertiary" on:click={modals.close}>
-        Cancel
+        取消
       </Button>
       <Button type="submit" priority="primary" loading={submitLoading}>
-        Save settings
+        保存设置
       </Button>
     </div>
   </form>

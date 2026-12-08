@@ -141,13 +141,13 @@
   <form on:submit|preventDefault={handleSubmit}>
     <Header text="Downloading" />
     <InputPath
-      label="Download to"
+      label="下载到"
       bind:value={downloadDir}
       hint="This will be used as the default location for Transmission when adding a new torrent."
     />
-    <Checkbox label="Start when added" bind:checked={startAddedTorrents} />
+    <Checkbox label="添加后立即开始" bind:checked={startAddedTorrents} />
     <Checkbox
-      label="Remove torrent file when added"
+      label="添加后删除种子文件"
       bind:checked={removeTorrentFile}
     />
     <Checkbox
@@ -155,7 +155,7 @@
       bind:checked={renamePartialFiles}
     />
     <Checkbox
-      label="Incomplete directory:"
+      label="未完成目录："
       bind:checked={incompleteDirEnabled}
     />
     <InputPath
@@ -163,33 +163,33 @@
       hint="Will default to the download directory when not enabled"
     />
     <Checkbox
-      label="Run script when complete:"
+      label="完成后运行脚本："
       bind:checked={scriptDoneEnabled}
     />
     <InputPath bind:value={scriptDone} />
 
     <Header text="Seeding" />
-    <Checkbox label="Stop seeding at ratio:" bind:checked={seedRatioLimited} />
+    <Checkbox label="分享率达标后停止做种：" bind:checked={seedRatioLimited} />
     <Input bind:value={seedRatioLimit} type="number" step="0.01" />
     <Checkbox
-      label="Stop seeding if idle for (min):"
+      label="空闲该时长后停止做种（分钟）："
       bind:checked={idleSeedingLimited}
     />
     <Input bind:value={idleSeedingLimit} type="number" />
 
     <Header text="Queue" />
     <Checkbox
-      label="Limit concurrent downloads:"
+      label="限制同时下载数："
       bind:checked={downloadQueueEnabled}
     />
     <Input bind:value={downloadQueueSize} type="number" />
     <Checkbox
-      label="Limit concurrent seeding:"
+      label="限制同时做种数："
       bind:checked={seedQueueEnabled}
     />
     <Input bind:value={seedQueueSize} type="number" />
     <Checkbox
-      label="Consider inactive after (minutes):"
+      label="视为不活跃的时长（分钟）："
       bind:checked={queueStalledEnabled}
     />
     <Input
@@ -200,10 +200,10 @@
 
     <div class="buttons">
       <Button type="button" priority="tertiary" on:click={modals.close}>
-        Cancel
+        取消
       </Button>
       <Button type="submit" priority="primary" loading={loadingSubmit}>
-        Save settings
+        保存设置
       </Button>
     </div>
   </form>

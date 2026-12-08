@@ -21,23 +21,23 @@
   };
 </script>
 
-<li on:click={(...args) => onItemClick(onStart, args)}>Start</li>
-<li on:click={(...args) => onItemClick(onStartNow, args)}>Start now</li>
-<li on:click={(...args) => onItemClick(onStop, args)}>Stop</li>
-<li on:click={(...args) => onItemClick(onRemove, args)}>Remove</li>
-<li on:click={(...args) => onItemClick(onVerify, args)}>Verify local data</li>
+<li on:click={(...args) => onItemClick(onStart, args)}>开始</li>
+<li on:click={(...args) => onItemClick(onStartNow, args)}>立即开始</li>
+<li on:click={(...args) => onItemClick(onStop, args)}>停止</li>
+<li on:click={(...args) => onItemClick(onRemove, args)}>删除</li>
+<li on:click={(...args) => onItemClick(onVerify, args)}>校验本地数据</li>
 <li on:click={(...args) => onItemClick(onCopyMagnetLink, args)}>
-  Copy magnet link
+  复制磁力链接
 </li>
 <li on:click={(...args) => onItemClick(onAsk, args)}>
-  Ask tracker for more peers
+  向 Tracker 索取更多 Peer
 </li>
 <hr />
-<li on:click={(...args) => onItemClick(onLabels, args)}>Set labels</li>
-<li on:click={(...args) => onItemClick(onLocation, args)}>Set location</li>
+<li on:click={(...args) => onItemClick(onLabels, args)}>设置标签</li>
+<li on:click={(...args) => onItemClick(onLocation, args)}>设置位置</li>
 <hr />
 <li on:click={clickOnPriorityIndicator}>
-  Priority
+  优先级
   <PriorityIndicator
     bind:this={priorityIndicator}
     value={prio}

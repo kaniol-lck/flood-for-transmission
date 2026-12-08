@@ -10,7 +10,7 @@
   enough to use.
 </p>
 <p>
-  Flood for Transmission is a clone of
+  Flood for Transmission 是以下项目的克隆：
   <a href="https://github.com/Flood-UI/flood" target="_blank">Flood</a>, which
   is originally build for rTorrent. All design and feature credit goes out to
   the creators of that. The code however is not a copy at all, it's been build
@@ -19,11 +19,11 @@
 
 <Header text="Feedback" />
 <p>
-  If you have a specific issue or bug, please file a
+  如果遇到具体问题或缺陷，请提交
   <a
     href="https://github.com/johman10/flood-for-transmission/issues/new"
-    target="_blank">GitHub issue</a
-  >. Also feel free to bring up feature requests that way.
+    target="_blank">GitHub 议题</a
+  >。也欢迎用同样方式提出功能建议。
 </p>
 
 <style>

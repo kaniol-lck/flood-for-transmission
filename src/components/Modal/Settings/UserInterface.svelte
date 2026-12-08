@@ -28,9 +28,9 @@
   let newDiskUsage = $diskUsage;
 
   const darkModeOptions = [
-    { label: 'Auto', value: 'auto' },
-    { label: 'Enabled', value: 'enabled' },
-    { label: 'Disabled', value: 'disabled' },
+    { label: '自动', value: 'auto' },
+    { label: '开启', value: 'enabled' },
+    { label: '关闭', value: 'disabled' },
   ];
 
   const handleSubmit = () => {
@@ -65,13 +65,13 @@
       on:change={(event) => (newDarkMode = event.detail)}
       value={newDarkMode}
       direction="below"
-      label="Dark mode"
+      label="深色模式"
     />
   </div>
 
   <div class="list">
     <Checkbox
-      label="Switch speed colors"
+      label="交换速度配色"
       hint="This will switch the upload and download colors. Originally green for download and blue for upload."
       bind:checked={newSwitchSpeedColors}
     />
@@ -80,7 +80,7 @@
   <Header text="Format" />
   <div class="list">
     <Checkbox
-      label="24-hour notation"
+      label="24 小时制"
       hint="Will represent time with 24 hours if enabled and 12 hours if disabled"
       bind:checked={newTimeConfig}
     />
@@ -88,7 +88,7 @@
 
   <div class="list">
     <Checkbox
-      label="Wrap overflowing text in table headers"
+      label="表头溢出文字换行"
       hint="Will wrap text in header columns when enabled"
       bind:checked={newTableHeaderConfig}
     />
@@ -96,7 +96,7 @@
 
   <Header text="Common paths" />
   <p class="hint">
-    These paths will be shown behind the magnifier where you can select a path.
+    这些路径会出现在放大镜中供你选择。
   </p>
   <InputMultiple
     bind:values={newPaths}
@@ -106,7 +106,7 @@
 
   <div class="list">
     <Checkbox
-      label="Show disk usage"
+      label="显示磁盘占用"
       hint="Shows disk usage in the sidepanel based on the common paths"
       bind:checked={newDiskUsage}
     />
@@ -122,16 +122,16 @@
         id={column.id}
       >
         <span>{uiColumns.getColumnLabel(column.id)}</span>
-        <Checkbox bind:checked={column.enabled} label="Enabled" />
+        <Checkbox bind:checked={column.enabled} label="开启" />
       </div>
     {/each}
   </div>
 
   <div class="buttons">
     <Button type="button" priority="tertiary" on:click={modals.close}>
-      Cancel
+      取消
     </Button>
-    <Button type="submit" priority="primary">Save settings</Button>
+    <Button type="submit" priority="primary">保存设置</Button>
   </div>
 </form>
 

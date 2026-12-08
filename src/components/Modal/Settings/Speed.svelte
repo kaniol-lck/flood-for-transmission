@@ -106,37 +106,37 @@
   <Icon name="SpinnerIcon" />
   <form on:submit|preventDefault={handleSubmit}>
     <Header text="Speed Limits" />
-    <Checkbox bind:checked={uploadLimitEnabled} label="Upload (kB/s)" />
+    <Checkbox bind:checked={uploadLimitEnabled} label="上传（kB/s）" />
     <Input bind:value={uploadLimit} type="number" />
 
-    <Checkbox bind:checked={downloadLimitEnabled} label="Download (kB/s)" />
+    <Checkbox bind:checked={downloadLimitEnabled} label="下载（kB/s）" />
     <Input bind:value={downloadLimit} type="number" />
 
     <Header text="Alternative Speed Limits" />
     <Checkbox
       bind:checked={altLimitsEnabled}
-      label="Alternative speeds enabled"
+      label="备用速度已启用"
     />
 
-    <Input bind:value={altUploadLimit} label="Upload (kB/s)" type="number" />
+    <Input bind:value={altUploadLimit} label="上传（kB/s）" type="number" />
 
     <Input
       bind:value={altDownloadLimit}
-      label="Download (kB/s)"
+      label="下载（kB/s）"
       type="number"
     />
 
-    <Checkbox bind:checked={altSpeedTimeEnabled} label="Scheduled Times" />
+    <Checkbox bind:checked={altSpeedTimeEnabled} label="计划时段" />
 
-    <Input bind:value={altSpeedTimeBegin} label="From" type="time" />
-    <Input bind:value={altSpeedTimeEnd} label="To" type="time" />
+    <Input bind:value={altSpeedTimeBegin} label="从" type="time" />
+    <Input bind:value={altSpeedTimeEnd} label="到" type="time" />
 
     <div class="buttons">
       <Button type="button" priority="tertiary" on:click={modals.close}>
-        Cancel
+        取消
       </Button>
       <Button type="submit" priority="primary" loading={loadingSubmit}>
-        Save settings
+        保存设置
       </Button>
     </div>
   </form>

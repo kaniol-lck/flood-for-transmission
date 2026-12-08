@@ -34,9 +34,9 @@
 
   const numberFormatter = new Intl.NumberFormat();
   const encryptionOptions = [
-    { label: 'Required', value: 'required' },
-    { label: 'Preferred', value: 'preferred' },
-    { label: 'Tolerated', value: 'tolerated' },
+    { label: '必须', value: 'required' },
+    { label: '首选', value: 'preferred' },
+    { label: '容忍', value: 'tolerated' },
   ];
 
   session
@@ -128,19 +128,19 @@
     <Header text="Connections" />
     <Input
       bind:value={maxPeersPerTorrent}
-      label="Max peers per torrent"
+      label="单种子 Peer 上限"
       type="number"
     />
     <Input
       bind:value={maxPeersOverall}
-      label="Max peers overall"
+      label="总 Peer 上限"
       type="number"
     />
 
     <Header text="Options" />
-    <Checkbox bind:checked={pexEnabled} label="Use PEX to find more peers" />
-    <Checkbox bind:checked={dhtEnabled} label="Use DHT to find more peers" />
-    <Checkbox bind:checked={lpdEnabled} label="Use LPD to find more peers" />
+    <Checkbox bind:checked={pexEnabled} label="使用 PEX 查找更多 Peer" />
+    <Checkbox bind:checked={dhtEnabled} label="使用 DHT 查找更多 Peer" />
+    <Checkbox bind:checked={lpdEnabled} label="使用 LPD 查找更多 Peer" />
 
     <Header text="Privacy" />
     <Select
@@ -148,11 +148,11 @@
       on:change={(event) => (encryption = event.detail)}
       value={encryption}
       direction="below"
-      label="Encryption"
+      label="加密"
     />
 
     <Header text="Blocklist" />
-    <Checkbox bind:checked={blocklistEnabled} label="Enable blocklist" />
+    <Checkbox bind:checked={blocklistEnabled} label="启用黑名单" />
     <Input
       bind:value={blocklistUrl}
       type="url"
@@ -163,16 +163,16 @@
         type="button"
         priority="tertiary"
         on:click={updateBlocklist}
-        loading={blocklistUpdateLoading}>Update blocklist</Button
+        loading={blocklistUpdateLoading}>更新黑名单</Button
       >
     </div>
 
     <div class="buttons">
       <Button type="button" priority="tertiary" on:click={modals.close}>
-        Cancel
+        取消
       </Button>
       <Button type="submit" priority="primary" loading={submitLoading}>
-        Save settings
+        保存设置
       </Button>
     </div>
   </form>

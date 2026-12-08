@@ -6,7 +6,7 @@
 
 <div class="wrapper" class:active={$filters.search}>
   <Icon name="Search" />
-  <Input placeholder="Search torrents" bind:value={$filters.search} />
+  <Input placeholder="搜索种子" bind:value={$filters.search} />
 </div>
 
 <style>

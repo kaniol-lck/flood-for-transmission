@@ -101,7 +101,7 @@
 >
   <div class="dropzone-content">
     <Icon name="Files" />
-    Drop here to add them to Transmission.
+    拖放到此处即可添加到 Transmission。
   </div>
   <input type="file" id={id} bind:this={input} multiple />
 </label>

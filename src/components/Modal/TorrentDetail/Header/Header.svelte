@@ -140,7 +140,7 @@
     <ul>
       <li
         class:active={!!downloadSpeed.value}
-        title="Download speed"
+        title="下载速度"
         class="downloading"
       >
         <Icon name="Download" />
@@ -150,7 +150,7 @@
           {downloadSize.value}<em>{downloadSize.size}</em>
         </span>
       </li>
-      <li class:active={!!uploadSpeed.value} title="Upload speed">
+      <li class:active={!!uploadSpeed.value} title="上传速度">
         <Icon name="Upload" />
         <span>
           {uploadSpeed.value}<em>{uploadSpeed.size}</em>
@@ -158,11 +158,11 @@
           {uploadSize.value}<em>{uploadSize.size}</em>
         </span>
       </li>
-      <li title="Ratio">
+      <li title="分享率">
         <Icon name="RatioIcon" />
         {($torrentDetails[TRANSMISSION_COLUMN.RATIO] || 0).toFixed(2)}
       </li>
-      <li title="ETA">
+      <li title="剩余时间">
         <Icon name="ETA" />
         <ArrivalRenderer value={$torrentDetails[TRANSMISSION_COLUMN.ETA]} />
       </li>
@@ -182,7 +182,7 @@
         class="button"
       >
         <Icon name="StartIcon" />
-        Start
+        开始
       </li>
       <li
         class:active={$torrentDetails[TRANSMISSION_COLUMN.STATUS] === 0}
@@ -190,7 +190,7 @@
         class="button"
       >
         <Icon name="StopIcon" />
-        Stop
+        停止
       </li>
     </ul>
   </div>

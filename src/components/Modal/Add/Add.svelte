@@ -115,12 +115,12 @@
   };
 </script>
 
-<h1>Add Torrents</h1>
+<h1>添加种子</h1>
 <ul class="tabs">
   <li on:click={() => (tab = 'url')} class:active={tab === 'url'}>
-    By URL or hash
+    从链接或 Hash
   </li>
-  <li on:click={() => (tab = 'file')} class:active={tab === 'file'}>By File</li>
+  <li on:click={() => (tab = 'file')} class:active={tab === 'file'}>从文件</li>
 </ul>
 
 <div class="content" class:loading-initial={loadingInitial}>
@@ -128,15 +128,15 @@
   <form on:submit|preventDefault={handleSubmit}>
     {#if tab === 'url'}
       <InputMultiple
-        label="Torrents"
+        label="种子"
         class="torrent-url-hash-input"
-        placeholder="Torrent URL, Magnet Link or hash"
+        placeholder="种子链接、磁力链接或 Hash"
         bind:values={fileNames}
         required={!cleanFileNames.length}
       />
     {:else if tab === 'file'}
       <InputFile
-        label="Torrents"
+        label="种子"
         bind:files={files}
         multiple
         required
@@ -144,18 +144,18 @@
       />
     {/if}
     <InputPath
-      label="Destination"
-      placeholder="Destination"
+      label="目标位置"
+      placeholder="目标位置"
       bind:value={destination}
       pattern={PATH_VALIDATION_REGEX}
       validationMessage="Destination must be an absolute path."
       required
     />
     <div class="button-group">
-      <Checkbox label="Start Torrent" bind:checked={start} />
-      <Button priority="tertiary" on:click={modals.close}>Cancel</Button>
+      <Checkbox label="开始种子" bind:checked={start} />
+      <Button priority="tertiary" on:click={modals.close}>取消</Button>
       <Button priority="primary" loading={loadingSubmit} type="submit">
-        Add Torrent
+        添加种子
       </Button>
     </div>
   </form>

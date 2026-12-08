@@ -50,7 +50,7 @@
   };
 </script>
 
-<h1>Set torrent location</h1>
+<h1>设置种子位置</h1>
 
 <div class="content" class:loading-initial={loadingInitial}>
   <Icon name="SpinnerIcon" />
@@ -58,17 +58,17 @@
     <InputPath
       type="text"
       bind:value={location}
-      placeholder="Destination"
-      label="Torrent location"
+      placeholder="目标位置"
+      label="种子位置"
       pattern={PATH_VALIDATION_REGEX}
       validationMessage="Destination must be an absolute path."
       required
     />
     <div class="button-group">
-      <Checkbox label="Move data" bind:checked={moveData} />
-      <Button priority="tertiary" on:click={modals.close}>Cancel</Button>
+      <Checkbox label="移动数据" bind:checked={moveData} />
+      <Button priority="tertiary" on:click={modals.close}>取消</Button>
       <Button priority="primary" loading={loadingSubmit} type="submit">
-        Set torrent location
+        设置种子位置
       </Button>
     </div>
   </form>

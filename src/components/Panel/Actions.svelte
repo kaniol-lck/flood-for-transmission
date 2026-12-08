@@ -88,7 +88,7 @@
       <Icon name="Limits" />
     </div>
     <div slot="bottom" class="alt-speed-row" on:click|stopPropagation>
-      Alternative speeds
+      备用速度
       <Switch
         bind:checked={altSpeedEnabled}
         on:change={toggleAltSpeedEnabled}

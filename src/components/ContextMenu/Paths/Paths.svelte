@@ -21,6 +21,6 @@
   {/each}
 {:else}
   <li on:click={onFallbackClick}>
-    No common paths configured yet, click here to add some.
+    尚未配置常用路径，点击此处添加。
   </li>
 {/if}

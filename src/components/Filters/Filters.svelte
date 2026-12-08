@@ -22,49 +22,49 @@
 
   $: statusFilters = [
     {
-      label: 'All',
+      label: '全部',
       value: null,
       iconName: 'All',
       count: $torrents.length,
     },
     {
-      label: 'Active',
+      label: '活动',
       value: 'active',
       iconName: 'Active',
       count: $torrents.filter(statusFilter.bind(null, 'active')).length,
     },
     {
-      label: 'Downloading',
+      label: '下载中',
       value: 'downloading',
       iconName: 'DownloadSmall',
       count: $torrents.filter(statusFilter.bind(null, 'downloading')).length,
     },
     {
-      label: 'Complete',
+      label: '已完成',
       value: 'complete',
       iconName: 'Completed',
       count: $torrents.filter(statusFilter.bind(null, 'complete')).length,
     },
     {
-      label: 'Stopped',
+      label: '已停止',
       value: 'stopped',
       iconName: 'StopIcon',
       count: $torrents.filter(statusFilter.bind(null, 'stopped')).length,
     },
     {
-      label: 'Checking',
+      label: '校验中',
       value: 'checking',
       iconName: 'InformationIcon',
       count: $torrents.filter(statusFilter.bind(null, 'checking')).length,
     },
     {
-      label: 'Seeding',
+      label: '做种中',
       value: 'seeding',
       iconName: 'SeedsIcon',
       count: $torrents.filter(statusFilter.bind(null, 'seeding')).length,
     },
     {
-      label: 'Error',
+      label: '错误',
       value: 'error',
       iconName: 'ErrorIcon',
       count: $torrents.filter(statusFilter.bind(null, 'error')).length,
@@ -73,22 +73,22 @@
 
   $: priorityFilters = [
     {
-      label: 'All',
+      label: '全部',
       value: null,
       count: $torrents.length,
     },
     {
-      label: 'High',
+      label: '高',
       value: 1,
       count: $torrents.filter(priorityFilter.bind(null, 1)).length,
     },
     {
-      label: 'Normal',
+      label: '普通',
       value: 0,
       count: $torrents.filter(priorityFilter.bind(null, 0)).length,
     },
     {
-      label: 'Low',
+      label: '低',
       value: -1,
       count: $torrents.filter(priorityFilter.bind(null, -1)).length,
     },
@@ -96,12 +96,12 @@
 
   $: labelFilters = [
     {
-      label: 'All',
+      label: '全部',
       value: null,
       count: $torrents.length,
     },
     {
-      label: 'Unlabeled',
+      label: '无标签',
       value: 'unlabeled',
       count: $torrents.filter(labelFilter.bind(null, 'unlabeled')).length,
     },
@@ -126,7 +126,7 @@
 
   $: trackerFilters = [
     {
-      label: 'All',
+      label: '全部',
       value: null,
       count: $torrents.length,
     },
@@ -201,7 +201,7 @@
 </script>
 
 <div class="wrapper">
-  <h2>Filter by status</h2>
+  <h2>按状态筛选</h2>
   <ul>
     {#each statusFilters as filter (filter.label)}
       <li
@@ -215,7 +215,7 @@
     {/each}
   </ul>
 
-  <h2>Filter by priority</h2>
+  <h2>按优先级筛选</h2>
   <ul>
     {#each priorityFilters as filter (filter.label)}
       <li
@@ -228,7 +228,7 @@
     {/each}
   </ul>
 
-  <h2>Filter by label</h2>
+  <h2>按标签筛选</h2>
   <ul>
     {#each labelFilters as filter, index (filter.label)}
       <li
@@ -262,7 +262,7 @@
     {/if}
   </ul>
 
-  <h2>Filter by tracker</h2>
+  <h2>按 Tracker 筛选</h2>
   <ul>
     {#each trackerFilters as filter, index (filter.label)}
       <li

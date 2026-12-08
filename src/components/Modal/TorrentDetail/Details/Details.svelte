@@ -33,9 +33,9 @@
   let loadingSubmit = false;
 
   const seedModeOptions = [
-    { label: 'Global', value: 0 },
-    { label: 'Custom', value: 1 },
-    { label: 'Unlimited', value: 2 },
+    { label: '全局', value: 0 },
+    { label: '自定义', value: 1 },
+    { label: '不限', value: 2 },
   ];
 
   $: {
@@ -108,19 +108,19 @@
 
 <form on:submit|preventDefault={handleSubmit} class="content">
   <div class="info">
-    <h1 class="header no-padding-top">General</h1>
+    <h1 class="header no-padding-top">常规</h1>
 
-    <div class="column column--label">Added</div>
+    <div class="column column--label">添加时间</div>
     <div class="column column--value">
       <DateRenderer value={$torrentDetails[TRANSMISSION_COLUMN.ADDED]} />
     </div>
 
-    <div class="column column--label">Done</div>
+    <div class="column column--label">已完成</div>
     <div class="column column--value">
       <DateRenderer value={$torrentDetails[TRANSMISSION_COLUMN.DONE]} />
     </div>
 
-    <div class="column column--label">Labels</div>
+    <div class="column column--label">标签</div>
     <div class="column column--value">
       {#if $torrentDetails[TRANSMISSION_COLUMN.LABELS]}
         {#each $torrentDetails[TRANSMISSION_COLUMN.LABELS] as label (label)}
@@ -132,34 +132,34 @@
 
   <div class="inputs">
     <div class="input-group">
-      <InputPath bind:value={location} label="Download location" />
+      <InputPath bind:value={location} label="下载位置" />
     </div>
   </div>
 
   <div class="info">
-    <h1 class="header">Transfer</h1>
+    <h1 class="header">传输</h1>
 
-    <div class="column column--label">Download progress</div>
+    <div class="column column--label">下载进度</div>
     <div class="column column--value">
       {Math.round(
         $torrentDetails[TRANSMISSION_COLUMN.DOWNLOAD_PROGRESS] * 10000
       ) / 100}%
     </div>
 
-    <div class="column column--label">Downloaded</div>
+    <div class="column column--label">已下载</div>
     <div class="column column--value">{downloaded.value}{downloaded.size}</div>
 
-    <div class="column column--label">Uploaded</div>
+    <div class="column column--label">已上传</div>
     <div class="column column--value">{uploaded.value}{uploaded.size}</div>
 
-    <div class="column column--label">Peers</div>
+    <div class="column column--label">Peer</div>
     <div class="column column--value">
       {$torrentDetails[TRANSMISSION_COLUMN.DOWNLOADING_FROM]}
       of
       {$torrentDetails[TRANSMISSION_COLUMN.PEERS_CONNECTED]}
     </div>
 
-    <div class="column column--label">Seeds</div>
+    <div class="column column--label">种子数</div>
     <div class="column column--value">
       {$torrentDetails[TRANSMISSION_COLUMN.SEEDING_TO]}
       of
@@ -171,20 +171,20 @@
     <div class="input-group">
       <Checkbox
         bind:checked={downloadLimitEnabled}
-        label="Download limit (kB/s)"
+        label="下载限速（kB/s）"
       />
       <Input bind:value={downloadLimit} type="number" />
     </div>
 
     <div class="input-group">
-      <Checkbox bind:checked={uploadLimitEnabled} label="Upload limit (kB/s)" />
+      <Checkbox bind:checked={uploadLimitEnabled} label="上传限速（kB/s）" />
       <Input bind:value={uploadLimit} type="number" />
     </div>
 
     <div class="input-group">
       <Checkbox
         bind:checked={honorsSessionLimits}
-        label="Honor session limits"
+        label="遵循会话限制"
         hint="Ignores the global session limit if disabled"
       />
     </div>
@@ -192,7 +192,7 @@
     <div class="input-group">
       <Checkbox
         bind:checked={sequentialDownload}
-        label="Download sequentially"
+        label="顺序下载"
         hint="Download file pieces from start to end instead of at random"
       />
     </div>
@@ -201,12 +201,12 @@
       <Input
         bind:value={peerLimit}
         type="number"
-        label="Maximum amount of peers"
+        label="Peer 数量上限"
       />
     </div>
 
     <div class="input-group">
-      <Input bind:value={queuePosition} type="number" label="Queue position" />
+      <Input bind:value={queuePosition} type="number" label="队列位置" />
     </div>
 
     <div class="input-group">
@@ -215,12 +215,12 @@
         on:change={(event) => (seedIdleMode = event.detail)}
         value={seedIdleMode}
         direction="below"
-        label="Seed idle mode"
+        label="做种空闲模式"
       />
       <Input
         bind:value={seedIdleLimit}
         type="number"
-        label="Seed idle limit"
+        label="做种空闲上限"
         disabled={seedIdleMode !== 1}
       />
     </div>
@@ -231,12 +231,12 @@
         on:change={(event) => (seedRatioMode = event.detail)}
         value={seedRatioMode}
         direction="below"
-        label="Seed ratio mode"
+        label="做种分享率模式"
       />
       <Input
         bind:value={seedRatioLimit}
         type="number"
-        label="Seed ratio limit"
+        label="做种分享率上限"
         step="0.01"
         disabled={seedRatioMode !== 1}
       />
@@ -244,14 +244,14 @@
   </div>
 
   <div class="info">
-    <h1 class="header">Torrent</h1>
+    <h1 class="header">种子</h1>
 
-    <div class="column column--label">Comment</div>
+    <div class="column column--label">注释</div>
     <div class="column column--value">
       {$torrentDetails[TRANSMISSION_COLUMN.COMMENT]}
     </div>
 
-    <div class="column column--label">Creation Date</div>
+    <div class="column column--label">创建日期</div>
     <div class="column column--value">
       <DateRenderer value={$torrentDetails[TRANSMISSION_COLUMN.CREATED]} />
     </div>
@@ -261,15 +261,15 @@
       {$torrentDetails[TRANSMISSION_COLUMN.HASH]}
     </div>
 
-    <div class="column column--label">Size</div>
+    <div class="column column--label">大小</div>
     <div class="column column--value">{size.value}{size.size}</div>
 
-    <div class="column column--label">Private</div>
+    <div class="column column--label">私有</div>
     <div class="column column--value">
       <BooleanRenderer value={$torrentDetails[TRANSMISSION_COLUMN.PRIVATE]} />
     </div>
 
-    <div class="column column--label">Error text</div>
+    <div class="column column--label">错误信息</div>
     <div class="column column--value">
       {$torrentDetails[TRANSMISSION_COLUMN.ERROR_STRING]}
     </div>
@@ -277,10 +277,10 @@
 
   <div class="buttons">
     <Button type="button" priority="tertiary" on:click={setServerValues}>
-      Reset
+      重置
     </Button>
     <Button type="submit" priority="primary" loading={loadingSubmit}>
-      Save config
+      保存配置
     </Button>
   </div>
 </form>
